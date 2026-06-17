@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🍏 Match Apple Culture to Innovation Climate</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #0f172a;
+            --panel: rgba(30, 41, 59, 0.85);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --glow: rgba(56, 189, 248, 0.3);
+            --radius: 16px;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            /* Dimension colours */
+            --au: #8b5cf6;
+            --rr: #ec4899;
+            --cn: #3b82f6;
+            --lv: #f59e0b;
+            --vn: #14b8a6;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            background-image: radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.06), transparent 40%),
+                              radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.06), transparent 40%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app { max-width: 900px; width: 100%; }
+
+        /* HEADER */
+        .header { text-align: center; padding: 16px 0 8px; }
+        .header h1 { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+        /* HOW TO PLAY */
+        .how-to {
+            background: var(--panel);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 20px;
+            margin: 12px 0 16px;
+            box-shadow: var(--shadow);
+        }
+        .how-to h2 { font-size: 1rem; color: var(--accent); margin-bottom: 4px; }
+        .how-to ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+        .how-to li { font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+        .how-to li span { color: var(--text); font-weight: 500; }
+
+        /* BUTTONS */
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+            min-height: 48px;
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn:active { transform: scale(0.96); }
+        .btn-primary { background: var(--accent); color: #0f172a; }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 0 20px var(--glow); transform: translateY(-2px); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.05); }
+        .btn-ghost { background: transparent; border: 1px dashed var(--border); color: var(--muted); }
+        .btn-ghost:hover:not(:disabled) { border-color: var(--text); color: var(--text); }
+
+        /* GAME LAYOUT */
+        .game-area {
+            background: var(--panel);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .match-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* BEHAVIOURS (left) */
+        .behaviours h2, .dimensions h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .behaviours .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+
+        .behaviour-item {
+            background: rgba(0, 0, 0, 0.25);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+        .behaviour-item:active { transform: scale(0.98); }
+        .behaviour-item.active {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.08);
+            box-shadow: 0 0 0 3px var(--glow);
+        }
+        .behaviour-item .label { font-weight: 700; font-size: 0.95rem; color: var(--text); display: block; }
+        .behaviour-item .hint { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 2px; }
+
+        /* DIMENSIONS (right) */
+        .dimensions .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+        .dimension-grid { display: flex; flex-direction: column; gap: 8px; }
+
+        .dimension-btn {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dimension-btn:active { transform: scale(0.97); }
+        .dimension-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .dimension-btn .badge { font-size: 0.7rem; background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 40px; margin-left: auto; }
+
+        .dim-au { background: #8b5cf6; }
+        .dim-rr { background: #ec4899; }
+        .dim-cn { background: #3b82f6; }
+        .dim-lv { background: #f59e0b; }
+        .dim-vn { background: #14b8a6; }
+
+        /* MATCHED DISPLAY */
+        .matched-display {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+        .matched-display .title { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .match-row .beh { color: var(--text); }
+        .match-row .dim { font-weight: 600; padding: 2px 12px; border-radius: 40px; font-size: 0.75rem; color: #fff; }
+
+        /* RESULTS */
+        .results {
+            background: var(--panel);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        .results h2 { text-align: center; font-size: 1.3rem; margin-bottom: 12px; }
+        .results .score {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            padding: 14px;
+            border-radius: var(--radius);
+            background: rgba(0,0,0,0.2);
+            margin-bottom: 16px;
+        }
+        .results .feedback-item {
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+        .results .feedback-item:last-child { border-bottom: none; }
+        .results .feedback-item .top { display: flex; justify-content: space-between; align-items: center; }
+        .results .feedback-item .top .badge { font-size: 0.7rem; font-weight: 700; padding: 2px 12px; border-radius: 40px; text-transform: uppercase; }
+        .badge-perfect { background: rgba(16,185,129,0.2); color: #34d399; }
+        .badge-incorrect { background: rgba(239,68,68,0.2); color: #f87171; }
+        .results .feedback-item .detail { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+        .results .feedback-item .explain { margin-top: 8px; padding: 8px 12px; background: rgba(255,255,255,0.04); border-radius: 8px; font-size: 0.8rem; }
+
+        /* CONFETTI */
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.4rem; }
+            .how-to ul { flex-direction: column; gap: 4px; }
+            .btn { flex: 1 1 100%; justify-content: center; }
+            .dimension-btn { font-size: 0.8rem; padding: 10px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="app">
+    <div class="header">
+        <h1>🍏 Match Apple Culture to Innovation Climate</h1>
+        <p>Tap a behaviour → tap a dimension. Match all 5 to win!</p>
+    </div>
+
+    <div class="how-to">
+        <h2>📖 How to Play</h2>
+        <ul>
+            <li>1️⃣ <span>Tap</span> a behaviour box (it will glow)</li>
+            <li>2️⃣ <span>Tap</span> a climate dimension to match it</li>
+            <li>3️⃣ Each behaviour has <span>one</span> correct match</li>
+            <li>4️⃣ Click <span>Submit</span> to check your answers</li>
+        </ul>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-primary" id="startBtn">🔄 Start / Reset</button>
+        <button class="btn btn-primary" id="submitBtn" disabled>✅ Submit</button>
+    </div>
+
+    <div class="game-area" id="gameArea">
+        <div class="match-grid">
+            <!-- Behaviours -->
+            <div class="behaviours">
+                <h2>🧩 Apple Behaviours</h2>
+                <div class="meta">Tap a box to select it</div>
+                <div id="behavioursContainer"></div>
+                <div class="matched-display" id="matchedDisplay">
+                    <div class="title">✅ Your Matches</div>
+                    <div id="matchList"></div>
+                </div>
+            </div>
+
+            <!-- Dimensions -->
+            <div class="dimensions">
+                <h2>🎨 Climate Dimensions</h2>
+                <div class="meta">Tap a dimension to match it to the selected behaviour</div>
+                <div class="dimension-grid" id="dimensionContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results" id="results">
+        <h2>📊 Results</h2>
+        <div class="score" id="scoreDisplay"></div>
+        <div id="feedbackContainer"></div>
+        <div style="text-align:center; margin-top:16px;">
+            <button class="btn btn-secondary" id="retryBtn">🔄 Try Again</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // DATA – 5 Behaviours, 5 Dimensions, 1-to-1 Matching
+    // ============================================================
+    const BEHAVIOURS = [
+        { id: 'secrecy', label: 'Secrecy', hint: 'Apple keeps projects secret until launch' },
+        { id: 'design', label: 'High design standards', hint: 'Obsessive attention to detail and aesthetics' },
+        { id: 'cross', label: 'Cross-functional teams', hint: 'Designers, engineers, and marketers work together' },
+        { id: 'customer', label: 'Customer obsession', hint: 'Focus on user experience above all' },
+        { id: 'vision', label: 'Leadership clarity & vision', hint: 'Clear direction from the top' }
+    ];
+
+    const DIMENSIONS = [
+        { id: 'au', label: 'Autonomy & Freedom', cls: 'dim-au' },
+        { id: 'rr', label: 'Reward & Recognition', cls: 'dim-rr' },
+        { id: 'cn', label: 'Collaboration & Networks', cls: 'dim-cn' },
+        { id: 'lv', label: 'Leadership & Vision', cls: 'dim-lv' },
+        { id: 'vn', label: 'Values & Norms', cls: 'dim-vn' }
+    ];
+
+    // Correct matches: behaviourId -> dimensionId
+    const CORRECT = {
+        secrecy: 'au',
+        design: 'rr',
+        cross: 'cn',
+        customer: 'lv',
+        vision: 'vn'
+    };
+
+    const EXPLANATIONS = {
+        secrecy: 'Secrecy protects focused teams. Apple gives engineers the autonomy to work without outside noise – a form of Autonomy & Freedom.',
+        design: 'Apple rewards excellence. High design standards are reinforced through recognition of quality work – Reward & Recognition.',
+        cross: 'Apple teams collaborate across disciplines. Designers, engineers, and marketers work together – Collaboration & Networks.',
+        customer: 'Apple is obsessed with user experience. This vision comes from clear leadership – Leadership & Vision.',
+        vision: 'Apple has strong values. Clear direction from the top creates shared norms – Values & Norms.'
+    };
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let matches = {}; // behaviourId -> dimensionId
+    let selectedBehaviour = null;
+
+    // ============================================================
+    // DOM REFS
+    // ============================================================
+    const behavioursContainer = document.getElementById('behavioursContainer');
+    const dimensionContainer = document.getElementById('dimensionContainer');
+    const matchList = document.getElementById('matchList');
+    const gameArea = document.getElementById('gameArea');
+    const results = document.getElementById('results');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const feedbackContainer = document.getElementById('feedbackContainer');
+    const submitBtn = document.getElementById('submitBtn');
+    const startBtn = document.getElementById('startBtn');
+    const retryBtn = document.getElementById('retryBtn');
+
+    // ============================================================
+    // CONFETTI
+    // ============================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRunning = false;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function startConfetti() {
+        confettiParticles = [];
+        for (let i = 0; i < 120; i++) {
+            confettiParticles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                vx: (Math.random() - 0.5) * 2,
+                vy: Math.random() * 3 + 2,
+                size: Math.random() * 6 + 3,
+                color: `hsl(${Math.random() * 360}, 80%, 55%)`
+            });
+        }
+        confettiRunning = true;
+        drawConfetti();
+    }
+
+    function drawConfetti() {
+        if (!confettiRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        confettiParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < canvas.height + 20) active = true;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+        });
+        if (active) {
+            requestAnimationFrame(drawConfetti);
+        } else {
+            confettiRunning = false;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    // ============================================================
+    // RENDER
+    // ============================================================
+    function render() {
+        renderBehaviours();
+        renderDimensions();
+        renderMatches();
+        updateSubmitButton();
+    }
+
+    function renderBehaviours() {
+        behavioursContainer.innerHTML = '';
+        BEHAVIOURS.forEach(b => {
+            const matched = matches[b.id] !== undefined;
+            const div = document.createElement('div');
+            div.className = `behaviour-item ${selectedBehaviour === b.id ? 'active' : ''} ${matched ? 'matched' : ''}`;
+            div.dataset.id = b.id;
+            const dimLabel = matched ? DIMENSIONS.find(d => d.id === matches[b.id])?.label || '✅ Matched' : '';
+            div.innerHTML = `
+                <span class="label">${b.label} ${matched ? '✅' : ''}</span>
+                <span class="hint">${matched ? `Matched with: ${dimLabel}` : b.hint}</span>
+            `;
+            if (!matched) {
+                div.addEventListener('click', () => {
+                    selectedBehaviour = (selectedBehaviour === b.id) ? null : b.id;
+                    render();
+                });
+            } else {
+                div.style.opacity = '0.6';
+                div.style.cursor = 'default';
+            }
+            behavioursContainer.appendChild(div);
+        });
+    }
+
+    function renderDimensions() {
+        dimensionContainer.innerHTML = '';
+        const matchedIds = Object.values(matches);
+        DIMENSIONS.forEach(d => {
+            const btn = document.createElement('button');
+            btn.className = `dimension-btn ${d.cls}`;
+            btn.textContent = d.label;
+            btn.dataset.id = d.id;
+            const isUsed = matchedIds.includes(d.id);
+            if (isUsed) {
+                btn.disabled = true;
+                btn.innerHTML = `${d.label} ✅`;
+            } else if (!selectedBehaviour || matches[selectedBehaviour] !== undefined) {
+                btn.disabled = true;
+            }
+            btn.addEventListener('click', () => {
+                if (selectedBehaviour && matches[selectedBehaviour] === undefined) {
+                    matches[selectedBehaviour] = d.id;
+                    selectedBehaviour = null;
+                    render();
+                }
+            });
+            dimensionContainer.appendChild(btn);
+        });
+    }
+
+    function renderMatches() {
+        matchList.innerHTML = '';
+        let count = 0;
+        BEHAVIOURS.forEach(b => {
+            if (matches[b.id] !== undefined) {
+                count++;
+                const dim = DIMENSIONS.find(d => d.id === matches[b.id]);
+                const row = document.createElement('div');
+                row.className = 'match-row';
+                row.innerHTML = `
+                    <span class="beh">${b.label}</span>
+                    <span class="dim ${dim?.cls || ''}">${dim?.label || '✅'}</span>
+                `;
+                matchList.appendChild(row);
+            }
+        });
+        if (count === 0) {
+            matchList.innerHTML = '<div style="color:var(--muted); font-size:0.8rem;">No matches yet. Tap a behaviour, then a dimension.</div>';
+        }
+    }
+
+    function updateSubmitButton() {
+        const total = Object.keys(matches).length;
+        submitBtn.disabled = total < BEHAVIOURS.length;
+    }
+
+    // ============================================================
+    // RESET
+    // ============================================================
+    function resetGame() {
+        matches = {};
+        selectedBehaviour = null;
+        results.style.display = 'none';
+        gameArea.style.display = 'block';
+        confettiRunning = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        render();
+    }
+
+    // ============================================================
+    // SUBMIT / EVALUATE
+    // ============================================================
+    function evaluate() {
+        let correctCount = 0;
+        let feedbackHTML = '';
+
+        BEHAVIOURS.forEach(b => {
+            const user = matches[b.id];
+            const correct = CORRECT[b.id];
+            const isCorrect = (user === correct);
+            if (isCorrect) correctCount++;
+
+            const dim = DIMENSIONS.find(d => d.id === user);
+            const correctDim = DIMENSIONS.find(d => d.id === correct);
+
+            feedbackHTML += `
+                <div class="feedback-item">
+                    <div class="top">
+                        <strong>${b.label}</strong>
+                        <span class="badge ${isCorrect ? 'badge-perfect' : 'badge-incorrect'}">${isCorrect ? '✅ Correct' : '❌ Incorrect'}</span>
+                    </div>
+                    <div class="detail">
+                        Your choice: ${dim ? dim.label : 'None'} &nbsp;|&nbsp; Correct: ${correctDim ? correctDim.label : ''}
+                    </div>
+                    <div class="explain">💡 ${EXPLANATIONS[b.id]}</div>
+                </div>
+            `;
+        });
+
+        // Show results
+        gameArea.style.display = 'none';
+        results.style.display = 'block';
+
+        const total = BEHAVIOURS.length;
+        scoreDisplay.textContent = `${correctCount} / ${total}`;
+
+        let color = '#f87171';
+        let msg = '';
+        if (correctCount === total) {
+            color = '#34d399';
+            msg = '🎉 Perfect! You understand how Apple\'s culture supports innovation!';
+            startConfetti();
+        } else if (correctCount >= 3) {
+            color = '#fbbf24';
+            msg = '💪 Good job! Review the explanations to get all 5 next time.';
+        } else {
+            color = '#f87171';
+            msg = '📖 Keep going! Read the explanations below and try again.';
+        }
+        scoreDisplay.style.color = color;
+        scoreDisplay.innerHTML = `${correctCount} / ${total} &nbsp;—&nbsp; ${msg}`;
+
+        feedbackContainer.innerHTML = feedbackHTML;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    startBtn.addEventListener('click', resetGame);
+    retryBtn.addEventListener('click', resetGame);
+    submitBtn.addEventListener('click', evaluate);
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    resetGame();
+</script>
+</body>
+</html>
